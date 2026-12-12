@@ -196,6 +196,24 @@
     outline: 2px solid var(--accent);
     outline-offset: -4px;
   }
+  .local {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .local::before {
+    content: "";
+    width: 7px; height: 7px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  .site.localsite .actions { grid-template-columns: 1fr auto; }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
   .url {
     padding: 0 16px 12px;
     font-family: var(--font-mono);
@@ -208,11 +226,11 @@
 <body>
 <div class="wrap">
   <div class="titleblock">
-    <h1>網站總覽<small>GitHub Pages 上已發布的工具與頁面</small></h1>
+    <h1>網站總覽<small>GitHub Pages 上已發布的工具與頁面，以及只在家中電腦執行的本機工具</small></h1>
     <dl class="meta">
       <div><dt>帳號</dt><dd>da199919-ux</dd></div>
       <div><dt>網站數</dt><dd>5</dd></div>
-      <div><dt>整理日期</dt><dd>2026-11-23</dd></div>
+      <div><dt>整理日期</dt><dd>2026-12-12</dd></div>
     </dl>
   </div>
 
@@ -299,6 +317,28 @@
           <a class="open" href="https://da199919-ux.github.io/home-power-dashboard/" target="_blank" rel="noopener">開啟網站 ↗</a>
           <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/home-power-dashboard/">複製網址</button>
           <a class="ghost" href="https://github.com/da199919-ux/home-power-dashboard" target="_blank" rel="noopener">原始碼</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>本機工具 <span class="label">1 app</span></h2>
+    <p class="note">在家中電腦上執行、不在網路上公開。按鈕只在執行中的那台電腦上有效。</p>
+    <div class="grid">
+
+      <article class="site localsite">
+        <header><span class="tag">ai-invest</span><span class="local">本機執行</span></header>
+        <div class="body">
+          <h3>AI-Invest 投資管理</h3>
+          <p>個人持股、股息月曆、出借、K 線與風險分析的本機系統。手機透過 iCloud 雲碟查看唯讀快照。</p>
+        </div>
+        <div class="chips"><span class="chip">Windows 本機</span><span class="chip">手機唯讀快照</span><span class="chip">更新 12/12</span></div>
+        <div class="url">127.0.0.1:9000（僅限家中電腦）</div>
+        <div class="actions">
+          <a class="open" href="http://127.0.0.1:9000/" target="_blank" rel="noopener">在這台電腦開啟 ↗</a>
+          <button class="ghost copy" type="button" data-url="http://127.0.0.1:9000/">複製網址</button>
         </div>
       </article>
 
