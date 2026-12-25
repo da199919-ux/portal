@@ -2,388 +2,290 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102857">
 <title>da199919 網站總覽</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-  :root {
-    --bg: #eef1f3;
-    --panel: #ffffff;
-    --ink: #1b2329;
-    --muted: #5b6770;
-    --line: #cdd5db;
-    --accent: #c4570f;
-    --accent-ink: #ffffff;
-    --chip: #e3e8ec;
-    --live: #2e7d4f;
-    --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #151a1e; --panel: #1e252a; --ink: #e6ebee; --muted: #9aa6ae; --line: #323c43;
-      --accent: #f08a3e; --accent-ink: #1b1206; --chip: #2a3339; --live: #5cc28a;
-      color-scheme: dark;
-    }
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.6;
-  }
-  .wrap {
-    max-width: 960px;
-    margin: 0 auto;
-    padding-block: 40px 56px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    display: grid;
-    gap: 40px;
-  }
-
-  .titleblock {
-    border: 2px solid var(--ink);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    background: var(--panel);
-  }
-  .titleblock h1 {
-    margin: 0;
-    padding: 20px 22px;
-    font-size: clamp(26px, 5vw, 38px);
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    line-height: 1.2;
-    text-wrap: balance;
-    border-right: 2px solid var(--ink);
-  }
-  .titleblock h1 small {
-    display: block;
-    margin-top: 6px;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: 0;
-  }
-  .meta { display: grid; min-width: 180px; margin: 0; }
-  .meta div {
-    padding: 8px 16px;
-    border-bottom: 1px solid var(--line);
-    display: grid;
-    gap: 2px;
-  }
-  .meta div:last-child { border-bottom: 0; }
-  .meta dt, .label {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-family: var(--font-mono);
-  }
-  .meta dd {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-  @media (max-width: 600px) {
-    .titleblock { grid-template-columns: 1fr; }
-    .titleblock h1 { border-right: 0; border-bottom: 2px solid var(--ink); }
-    .meta { grid-template-columns: repeat(3, 1fr); min-width: 0; }
-    .meta div { border-bottom: 0; border-right: 1px solid var(--line); padding: 8px 12px; }
-    .meta div:last-child { border-right: 0; }
-  }
-
-  section { display: grid; gap: 14px; }
-  section > h2 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-  section > h2 .label { font-size: 11px; }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 14px;
-  }
-
-  .site {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    display: grid;
-    grid-template-rows: auto 1fr auto auto;
-    min-width: 0;
-  }
-  .site header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 16px;
-    border-bottom: 1px dashed var(--line);
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .live {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--live);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .live::before {
-    content: "";
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--live);
-  }
-  .body { padding: 14px 16px 6px; display: grid; gap: 8px; align-content: start; }
-  .body h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35; }
-  .body p { margin: 0; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px 14px; }
-  .chip {
-    background: var(--chip);
-    font-size: 12px;
-    padding: 2px 8px;
-    border-radius: 3px;
-  }
-  .actions {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    border-top: 1px solid var(--line);
-  }
-  .actions a, .actions button {
-    font: inherit;
-    font-size: 14px;
-    padding: 11px 14px;
-    text-decoration: none;
-    border: 0;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .open {
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-weight: 700;
-  }
-  .open:hover { filter: brightness(1.08); }
-  .ghost {
-    background: transparent;
-    color: var(--ink);
-    border-left: 1px solid var(--line) !important;
-  }
-  .ghost:hover { background: var(--chip); }
-  .actions a:focus-visible, .actions button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -4px;
-  }
-  .local {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--accent);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .local::before {
-    content: "";
-    width: 7px; height: 7px;
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    box-sizing: border-box;
-  }
-  .site.localsite .actions { grid-template-columns: 1fr auto; }
-  .note { margin: 0; font-size: 13px; color: var(--muted); }
-  .url {
-    padding: 0 16px 12px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    overflow-wrap: anywhere;
-  }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f7fc;color:#132747;font:15px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{width:min(1160px,92%);margin:30px auto 56px}
+button,input,a{font:inherit;color:inherit}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;background:none;cursor:pointer;text-decoration:none;font-weight:600}
+:focus-visible{outline:3px solid #1597ed;outline-offset:3px}
+svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:30px 40px;color:white;background:linear-gradient(115deg,#0c2045,#163b7b 70%,#1855ba)}
+.art{stroke:none;position:absolute;right:0;top:50%;transform:translateY(-50%);width:auto;height:110%;z-index:-1}
+.brand{display:flex;align-items:center;gap:10px;font:600 14px monospace;letter-spacing:1px;color:#b5dcff}
+.brand svg{fill:#83dbff;stroke:none;width:21px;height:21px}
+h1{margin:9px 0 6px;font-size:clamp(32px,4vw,44px);letter-spacing:.05em;line-height:1.35}
+.stats{color:#d6e7ff;display:flex;align-items:center;gap:14px;font-size:14px}
+.stats span+span{border-left:1px solid #ffffff50;padding-left:14px}
+nav,.filters,label,h2,header,.actions,.chips,.status{display:flex;align-items:center}
+nav{justify-content:space-between;gap:14px;margin:24px 0}
+.filters{gap:4px;background:#e6edf7;border-radius:13px;padding:4px}
+.filters button{padding:0 18px;border-radius:10px;color:#455976}
+.filters button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #1837601c;color:#1556ce}
+label{background:white;border:1px solid #d5deec;border-radius:12px;padding:0 14px;gap:10px;color:#627795;width:310px}
+input{border:none;outline:none!important;width:100%;min-width:0;height:46px;color:#142845;font-size:16px;background:transparent}
+label:focus-within{border-color:#2665e8;box-shadow:0 0 0 3px #2665e81c}
+h2{font-size:21px;gap:10px;margin:0 0 14px}
+h2:before{content:"";width:4px;height:21px;background:#2868e7;border-radius:3px}
+.count{font:600 13px system-ui;background:#e4ebf6;color:#506582;padding:3px 8px;border-radius:8px}
+section+section{margin-top:32px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(min-width:1031px){.grid:has(>article:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav[hidden]+section{margin-top:24px}
+article{display:flex;flex-direction:column;padding:22px;background:white;border-radius:18px;border:1px solid #dfe6f1;box-shadow:0 4px 12px #17385f06;overflow-wrap:anywhere}
+header{justify-content:space-between}
+.icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:var(--ink);background:var(--tint)}
+.icon svg{width:26px;height:26px}
+.status{gap:6px;color:#087656;background:#e8faf3;font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#13ac7e}
+.private{color:#915211;background:#fff4de}
+.private:before{display:none}
+.private svg{width:15px}
+h3{margin:12px 0 5px;font-size:21px;line-height:1.45}
+p{margin:0 0 16px;color:#52647e}
+.chips{margin-top:auto;flex-wrap:wrap;gap:6px;font-size:12px;color:#50617a}
+.chip{padding:3px 8px;background:#f0f4fa;border-radius:6px}
+.date{margin-left:auto}
+.actions{gap:8px;border-top:1px solid #e9eef6;margin-top:17px;padding-top:16px}
+.actions>*{border-radius:10px;border:1px solid #dbe3ee;color:#465a78;min-width:46px;font-size:14px;padding:0 10px}
+.actions .open{flex:1;background:#205cda;color:white;border:0}
+@media(hover:hover){
+article:hover{border-color:#adc6f3;box-shadow:0 7px 20px #1837600e}
+.actions>*:hover,.filters button:hover{background:#f6faff;color:#164fc3}
+.actions .open:hover{background:#1349b8;color:white}
+}
+#empty{text-align:center;padding:40px 0}
+#reset{color:#1556ce}
+#toast:not(:empty){position:fixed;bottom:8%;left:50%;transform:translateX(-50%);padding:10px 20px;color:white;background:#11284b;border-radius:12px}
+footer{text-align:center;color:#65758d;margin-top:36px;font-size:13px}
+@media(max-width:1030px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{right:-70px}}
+@media(max-width:830px){nav{flex-direction:column-reverse;align-items:stretch}.filters button{flex:1;padding:0 2px}label{width:auto}.art{right:-150px}}
+@media(max-width:680px){
+main{width:calc(100% - 32px);margin:16px auto 36px}
+.hero{padding:22px;border-radius:17px}
+.art{height:86%;right:-42px;top:42%}
+.grid{grid-template-columns:minmax(0,1fr);gap:14px}
+nav{gap:10px;margin:16px 0 22px}
+article{padding:18px}
+.icon{width:40px;height:40px;border-radius:11px}
+.icon svg{width:23px;height:23px}
+h3{font-size:20px;margin-top:10px}
+.filters{gap:0;font-size:14px}
+.filters button:first-child{flex:.65}
+.stats{gap:9px;font-size:13px}
+.stats span+span{padding-left:9px}
+}
+@media(max-width:460px){.art{height:69%;right:-35px;top:37%}}
+@media(max-width:365px){.art{right:-38px;height:60%}.filters{font-size:13px}.actions>*{padding:0 6px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="titleblock">
-    <h1>網站總覽<small>GitHub Pages 上已發布的工具與頁面，以及需要登入的個人工具</small></h1>
-    <dl class="meta">
-      <div><dt>帳號</dt><dd>da199919-ux</dd></div>
-      <div><dt>網站數</dt><dd>5</dd></div>
-      <div><dt>整理日期</dt><dd>2026-12-19</dd></div>
-    </dl>
-  </div>
-
-  <section>
-    <h2>工廠作業 <span class="label">3 sites</span></h2>
+<main>
+<div class="hero">
+<svg class="art" viewBox="0 0 550 220" aria-hidden="true">
+<defs>
+<pattern id="grid" width="84" height="44" patternUnits="userSpaceOnUse"><path d="M0 0L84 44M84 0L0 44" stroke="#97ceff" stroke-width=".7" opacity=".27"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".65" stop-color="white"/></linearGradient>
+<mask id="mask"><rect width="550" height="220" fill="url(#fade)"/></mask>
+<linearGradient id="tile" x2="1" y2="1"><stop stop-color="#a4f6ff"/><stop offset="1" stop-color="#328bfe"/></linearGradient>
+<path id="layer" d="M-96 0 -2 -48Q0 -49 2 -48L96 0 2 48Q0 49 -2 48Z"/>
+</defs>
+<rect width="550" height="220" mask="url(#mask)" fill="url(#grid)"/>
+<g stroke="#78dfff" stroke-width="1.4">
+<path d="M135 165l125-64m148 13 100-52M182 42l105 55m104 32 105 54" stroke-dasharray="5 6"/>
+<g fill="#aff8ff"><circle cx="135" cy="165" r="3"/><circle cx="508" cy="62" r="3"/><circle cx="182" cy="42" r="3"/><circle cx="496" cy="183" r="3"/></g>
+<g transform="translate(340 72)">
+<use href="#layer" y="78" fill="#153ca6"/>
+<use href="#layer" y="52" fill="#216aff" fill-opacity=".72"/>
+<use href="#layer" y="26" fill="#249bff" fill-opacity=".8"/>
+<use href="#layer" fill="url(#tile)" stroke="#d8ffff"/>
+<g transform="scale(.53 .27)" stroke="none" fill="#f5ffff"><use href="#layer" transform="translate(-45 0) scale(.4)"/><use href="#layer" transform="translate(45 0) scale(.4)"/><use href="#layer" transform="translate(0 -45) scale(.4)"/><use href="#layer" transform="translate(0 45) scale(.4)"/></g>
+</g></g></svg>
+<div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h9v9H1zM14 1h9v9h-9zM1 14h9v9H1zM14 14h9v9h-9z"/></svg>da199919-ux</div>
+<h1>網站總覽</h1>
+<div class="stats"><span>5 個網站</span><span>2 個個人工具</span></div>
+</div>
+<nav hidden aria-label="篩選工具">
+<div class="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">工廠作業</button><button aria-pressed="false">生活</button><button aria-pressed="false">個人工具</button></div>
+<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜尋網站或工具" aria-label="搜尋網站或工具"></label>
+</nav>
+<section>
+    <h2>工廠作業 <span class="count">3</span></h2>
     <div class="grid">
 
-      <article class="site">
-        <header><span class="tag">cnc-material-workbench</span><span class="live">已上線</span></header>
+      <article data-name="cnc-material-workbench" style="--ink:#205dd6;--tint:#e9f1ff">
+        <header><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4.5l9 5"/></svg></span><span class="status">已上線</span></header>
         <div class="body">
           <h3>備料工作台</h3>
           <p>輸入成品厚 × 寬 × 長與每側留量，算出備料尺寸、毛重，並比對同材質的規格價格表。</p>
         </div>
-        <div class="chips"><span class="chip">CNC 備料</span><span class="chip">每側留量 2 mm</span><span class="chip">更新 10/24</span></div>
-        <div class="url">da199919-ux.github.io/cnc-material-workbench/</div>
+        <div class="chips"><span class="chip">CNC 備料</span><span class="chip">每側留量 2 mm</span><span class="date">更新 10/24</span></div>
+        
         <div class="actions">
-          <a class="open" href="https://da199919-ux.github.io/cnc-material-workbench/" target="_blank" rel="noopener">開啟網站 ↗</a>
-          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/cnc-material-workbench/">複製網址</button>
-          <a class="ghost" href="https://github.com/da199919-ux/cnc-material-workbench" target="_blank" rel="noopener">原始碼</a>
+          <a class="open" href="https://da199919-ux.github.io/cnc-material-workbench/" target="_blank" rel="noopener">開啟網站<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/cnc-material-workbench/" title="複製網址" aria-label="複製網址"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button>
+          <a class="ghost" href="https://github.com/da199919-ux/cnc-material-workbench" target="_blank" rel="noopener" title="原始碼" aria-label="原始碼"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a>
         </div>
       </article>
 
-      <article class="site">
-        <header><span class="tag">iron-weight-calculator</span><span class="live">已上線</span></header>
+      <article data-name="iron-weight-calculator" style="--ink:#633fc3;--tint:#f1edff">
+        <header><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2zM8 7h8M8 12h.1M12 12h.1M16 12h.1M8 17h.1M12 17h.1M16 17h.1"/></svg></span><span class="status">已上線</span></header>
         <div class="body">
           <h3>鐵件重量計算器</h3>
           <p>板材、圓棒、圓管、方管、六角棒的重量計算，含材料費與稅額估算。尺寸用 mm，結果為 kg。</p>
         </div>
-        <div class="chips"><span class="chip">SS / SUS304 / 鋁 / 銅</span><span class="chip">更新 08/04</span></div>
-        <div class="url">da199919-ux.github.io/iron-weight-calculator/</div>
+        <div class="chips"><span class="chip">SS / SUS304 / 鋁 / 銅</span><span class="date">更新 08/04</span></div>
+        
         <div class="actions">
-          <a class="open" href="https://da199919-ux.github.io/iron-weight-calculator/" target="_blank" rel="noopener">開啟網站 ↗</a>
-          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/iron-weight-calculator/">複製網址</button>
-          <a class="ghost" href="https://github.com/da199919-ux/iron-weight-calculator" target="_blank" rel="noopener">原始碼</a>
+          <a class="open" href="https://da199919-ux.github.io/iron-weight-calculator/" target="_blank" rel="noopener">開啟網站<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/iron-weight-calculator/" title="複製網址" aria-label="複製網址"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button>
+          <a class="ghost" href="https://github.com/da199919-ux/iron-weight-calculator" target="_blank" rel="noopener" title="原始碼" aria-label="原始碼"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a>
         </div>
       </article>
 
-      <article class="site">
-        <header><span class="tag">juntao-machine</span><span class="live">已上線</span></header>
+      <article data-name="juntao-machine" style="--ink:#08777a;--tint:#ddf8f7">
+        <header><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V9l6 4V9l6 4 1-10h4l1 18zM7 17h1m3 0h1m3 0h1"/></svg></span><span class="status">已上線</span></header>
         <div class="body">
           <h3>軍陶機台作業選單</h3>
           <p>給機台旁 NFC 標籤用的轉接頁，手機一感應就進入該機台的作業選單。</p>
         </div>
-        <div class="chips"><span class="chip">NFC 轉接</span><span class="chip">更新 10/03</span></div>
-        <div class="url">da199919-ux.github.io/juntao-machine/</div>
+        <div class="chips"><span class="chip">NFC 轉接</span><span class="date">更新 10/03</span></div>
+        
         <div class="actions">
-          <a class="open" href="https://da199919-ux.github.io/juntao-machine/" target="_blank" rel="noopener">開啟網站 ↗</a>
-          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/juntao-machine/">複製網址</button>
-          <a class="ghost" href="https://github.com/da199919-ux/juntao-machine" target="_blank" rel="noopener">原始碼</a>
+          <a class="open" href="https://da199919-ux.github.io/juntao-machine/" target="_blank" rel="noopener">開啟網站<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/juntao-machine/" title="複製網址" aria-label="複製網址"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button>
+          <a class="ghost" href="https://github.com/da199919-ux/juntao-machine" target="_blank" rel="noopener" title="原始碼" aria-label="原始碼"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a>
         </div>
       </article>
 
     </div>
   </section>
-
-  <section>
-    <h2>生活 <span class="label">2 sites</span></h2>
+<section>
+    <h2>生活 <span class="count">2</span></h2>
     <div class="grid">
 
-      <article class="site">
-        <header><span class="tag">costco-daily-deals</span><span class="live">已上線</span></header>
+      <article data-name="costco-daily-deals" style="--ink:#c45018;--tint:#fff0e4">
+        <header><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></span><span class="status">已上線</span></header>
         <div class="body">
           <h3>Costco 台灣每日優惠</h3>
           <p>每天早上 7:00 自動整理 Costco 台灣官網的線上優惠，列出今日新增商品，常買清單的優惠排在最上面。</p>
         </div>
-        <div class="chips"><span class="chip">每日 07:00 自動更新</span><span class="chip">更新 10/24</span></div>
-        <div class="url">da199919-ux.github.io/costco-daily-deals/</div>
+        <div class="chips"><span class="chip">每日 07:00 自動更新</span><span class="date">更新 10/24</span></div>
+        
         <div class="actions">
-          <a class="open" href="https://da199919-ux.github.io/costco-daily-deals/" target="_blank" rel="noopener">開啟網站 ↗</a>
-          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/costco-daily-deals/">複製網址</button>
-          <a class="ghost" href="https://github.com/da199919-ux/costco-daily-deals" target="_blank" rel="noopener">原始碼</a>
+          <a class="open" href="https://da199919-ux.github.io/costco-daily-deals/" target="_blank" rel="noopener">開啟網站<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/costco-daily-deals/" title="複製網址" aria-label="複製網址"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button>
+          <a class="ghost" href="https://github.com/da199919-ux/costco-daily-deals" target="_blank" rel="noopener" title="原始碼" aria-label="原始碼"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a>
         </div>
       </article>
 
-      <article class="site">
-        <header><span class="tag">home-power-dashboard</span><span class="live">已上線</span></header>
+      <article data-name="home-power-dashboard" style="--ink:#a66a00;--tint:#fff5d1">
+        <header><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg></span><span class="status">已上線</span></header>
         <div class="body">
           <h3>家庭用電儀表板</h3>
           <p>讀取 AppSheet「家庭管家」的用電資料：即時負載、太陽能發電、每日購售電與電器用電。用 Google 登入即可看最新數據。</p>
         </div>
-        <div class="chips"><span class="chip">AppSheet · Google 試算表</span><span class="chip">每 5 分鐘更新</span><span class="chip">更新 11/23</span></div>
-        <div class="url">da199919-ux.github.io/home-power-dashboard/</div>
+        <div class="chips"><span class="chip">AppSheet · Google 試算表</span><span class="chip">每 5 分鐘更新</span><span class="date">更新 11/23</span></div>
+        
         <div class="actions">
-          <a class="open" href="https://da199919-ux.github.io/home-power-dashboard/" target="_blank" rel="noopener">開啟網站 ↗</a>
-          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/home-power-dashboard/">複製網址</button>
-          <a class="ghost" href="https://github.com/da199919-ux/home-power-dashboard" target="_blank" rel="noopener">原始碼</a>
+          <a class="open" href="https://da199919-ux.github.io/home-power-dashboard/" target="_blank" rel="noopener">開啟網站<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <button class="ghost copy" type="button" data-url="https://da199919-ux.github.io/home-power-dashboard/" title="複製網址" aria-label="複製網址"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button>
+          <a class="ghost" href="https://github.com/da199919-ux/home-power-dashboard" target="_blank" rel="noopener" title="原始碼" aria-label="原始碼"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a>
         </div>
       </article>
 
     </div>
   </section>
-
-  <section>
-    <h2>個人工具 <span class="label">2 apps</span></h2>
+<section>
+    <h2>個人工具 <span class="count">2</span></h2>
     <p class="note">需要登入或輸入金鑰才能查看，資料不公開。</p>
     <div class="grid">
 
-      <article class="site localsite">
-        <header><span class="tag">ai-invest</span><span class="local">需登入</span></header>
+      <article data-name="ai-invest" style="--ink:#087d5d;--tint:#ddf7ed">
+        <header><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-6 3 3 6-8M16 4h5v5"/></svg></span><span class="status private"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3"/></svg>需登入</span></header>
         <div class="body">
           <h3>AI-Invest 投資管理</h3>
           <p>個人持股、股息月曆、出借與 K 線。雲端版每小時更新行情，手機與電腦都能登入查看；記帳在家中電腦。</p>
         </div>
-        <div class="chips"><span class="chip">Cloudflare 雲端</span><span class="chip">每小時更新</span><span class="chip">更新 12/12</span></div>
-        <div class="url">ai-invest.ta199919-274.workers.dev</div>
+        <div class="chips"><span class="chip">Cloudflare 雲端</span><span class="chip">每小時更新</span><span class="date">更新 12/12</span></div>
+        
         <div class="actions">
-          <a class="open" href="https://ai-invest.ta199919-274.workers.dev/" target="_blank" rel="noopener">開啟雲端版 ↗</a>
-          <button class="ghost copy" type="button" data-url="https://ai-invest.ta199919-274.workers.dev/">複製網址</button>
+          <a class="open" href="https://ai-invest.ta199919-274.workers.dev/" target="_blank" rel="noopener">開啟雲端版<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <button class="ghost copy" type="button" data-url="https://ai-invest.ta199919-274.workers.dev/" title="複製網址" aria-label="複製網址"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button>
         </div>
       </article>
 
-      <article class="site localsite">
-        <header><span class="tag">ai-quota-monitor</span><span class="local">需金鑰</span></header>
+      <article data-name="ai-quota-monitor" style="--ink:#b03573;--tint:#ffeaf4">
+        <header><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0zM12 14l5-6M6 12h1M12 6v1"/></svg></span><span class="status private"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3"/></svg>需金鑰</span></header>
         <div class="body">
           <h3>AI 額度監控</h3>
           <p>查看 Claude、Codex、Antigravity 的剩餘額度與重置時間。第一次開啟需輸入讀取金鑰。</p>
         </div>
-        <div class="chips"><span class="chip">Cloudflare 雲端</span><span class="chip">電腦開機時每 5 分鐘更新</span><span class="chip">更新 12/19</span></div>
-        <div class="url">da-ai-quota-monitor.ta199919-274.workers.dev</div>
+        <div class="chips"><span class="chip">Cloudflare 雲端</span><span class="chip">電腦開機時每 5 分鐘更新</span><span class="date">更新 12/19</span></div>
+        
         <div class="actions">
-          <a class="open" href="https://da-ai-quota-monitor.ta199919-274.workers.dev/" target="_blank" rel="noopener">開啟監控 ↗</a>
-          <button class="ghost copy" type="button" data-url="https://da-ai-quota-monitor.ta199919-274.workers.dev/">複製網址</button>
+          <a class="open" href="https://da-ai-quota-monitor.ta199919-274.workers.dev/" target="_blank" rel="noopener">開啟監控<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <button class="ghost copy" type="button" data-url="https://da-ai-quota-monitor.ta199919-274.workers.dev/" title="複製網址" aria-label="複製網址"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button>
         </div>
       </article>
     </div>
   </section>
-</div>
-
+<div id="empty" hidden>找不到符合的工具<br><button id="reset">清除搜尋與分類</button></div>
+<footer>da199919-ux · 資料整理日期 2026-12-19</footer>
+<div id="toast" role="status"></div>
+</main>
 <script>
-  document.querySelectorAll('.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var url = btn.dataset.url;
-      var done = function () {
-        btn.textContent = '已複製';
-        setTimeout(function () { btn.textContent = '複製網址'; }, 1500);
-      };
-      var fallback = function () {
-        var urlEl = btn.closest('.site').querySelector('.url');
-        var range = document.createRange();
-        range.selectNodeContents(urlEl);
-        var sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        btn.textContent = '已選取，請按複製';
-        setTimeout(function () { btn.textContent = '複製網址'; }, 2000);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done, fallback);
-      } else {
-        fallback();
-      }
-    });
-  });
+const search = document.querySelector('input')
+const filters = [...document.querySelectorAll('.filters button')]
+const sections = [...document.querySelectorAll('section')]
+let selected = 0
+function render(){
+  const term = search.value.trim().toLowerCase()
+  filters.forEach((button,index)=>button.setAttribute('aria-pressed',index===selected))
+  sections.forEach((section,index)=>{
+    let count = 0
+    for(const card of section.querySelectorAll('article')){
+      card.hidden = !(card.dataset.name+' '+card.textContent+' '+card.querySelector('.open').href).toLowerCase().includes(term)
+      if(!card.hidden) count++
+    }
+    section.querySelector('.count').textContent = count
+    section.hidden = !count || (selected!==0 && selected!==index+1)
+  })
+  document.querySelector('#empty').hidden = sections.some(section=>!section.hidden)
+}
+filters.forEach((button,index)=>button.onclick=()=>{selected=index;render()})
+search.oninput=render
+document.querySelector('#reset').onclick=()=>{
+  selected=0
+  search.value=''
+  render()
+  search.focus()
+}
+document.querySelector('nav').hidden=false
+render()
+const toast=document.querySelector('#toast')
+let timer
+for(const card of document.querySelectorAll('article')){
+  const name=card.querySelector('h3').textContent
+  for(const action of card.querySelectorAll('.actions>*')){
+    action.setAttribute('aria-label',(action.title||action.textContent)+' '+name)
+  }
+  const copy=card.querySelector('.copy')
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(copy.dataset.url)
+      clearTimeout(timer)
+      toast.textContent='已複製網址'
+      timer=setTimeout(()=>toast.textContent='',1600)
+    }catch{
+      window.prompt('請複製以下網址',copy.dataset.url)
+    }
+  }
+}
 </script>
 </body>
 </html>
